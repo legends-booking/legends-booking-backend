@@ -4,7 +4,7 @@ const crypto = require('crypto');
 const { query } = require('../db/pool');
 const { signToken, refreshToken, hash } = require('../middleware/auth');
 const { asyncHandler } = require('../middleware/errorHandler');
-const { transaction } = require('../utils/transaction');
+const { transaction } = require('../middleware/transaction');
 const { sendInvitationEmail } = require('../password_reset/invitation_email');
 const { validateForPasswordReset } = require('../validations/resetpassword');
 
