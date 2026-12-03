@@ -1,5 +1,5 @@
 /**
- * @param {import('../../model/db').Class} classPayload
+ * @param {import('../../model/entity').Class} classPayload
  * @returns {Promise<void>}
  */
 const validateNewClass = async(classPayload) => {

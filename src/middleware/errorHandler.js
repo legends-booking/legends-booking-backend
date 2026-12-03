@@ -1,6 +1,6 @@
 // Catches errors passed via next(err) and any thrown errors from async route handlers
 // (when wrapped with asyncHandler) and returns a consistent JSON shape.
-
+const { z } = require('zod');
 function errorHandler(err, req, res, next) { // eslint-disable-line no-unused-vars
   console.error(err);
 
@@ -15,6 +15,10 @@ function errorHandler(err, req, res, next) { // eslint-disable-line no-unused-va
   // Postgres check_violation
   if (err.code === '23514') {
     return res.status(400).json({ error: 'Invalid value for one or more fields.' });
+  }
+  // Zod validation error
+  if (err instanceof z.ZodError) {
+    return res.status(400).json({error: err.issues.map(e => e.message).join(', ')});
   }
 
   const status = err.status || 500;

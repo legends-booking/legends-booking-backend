@@ -3,15 +3,17 @@
  * Usage: ADMIN_EMAIL=you@gym.com ADMIN_PASSWORD=changeme npm run seed
  */
 require('dotenv').config();
+const {hash} = require ('../middleware/auth');
 const bcrypt = require('bcrypt');
 const { pool } = require('./pool');
+
 
 async function run() {
   const name = process.env.ADMIN_NAME || 'Gym Owner';
   const email = process.env.ADMIN_EMAIL || 'admin@legends.local';
   const password = process.env.ADMIN_PASSWORD || 'changeme123';
   const phone = process.env.ADMIN_PHONE || '9842000000';  
-  const passwordHash = await bcrypt.hash(password, 12);
+  const passwordHash = await hash(password);
 
   const { rows } = await pool.query(
     `INSERT INTO app_user (name, email, password_hash, role, mobile)

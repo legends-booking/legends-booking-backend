@@ -9,6 +9,7 @@ const { errorHandler } = require('./src/middleware/errorHandler');
 const authRoutes = require('./src/routes/auth.routes');
 const membersRoutes = require('./src/routes/members.routes');
 const membershipPlansRoutes = require('./src/routes/membershipPlans.routes');
+const classesRoutes = require('./src/routes/classes/classes.routes');
 const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(__dirname, 'uploads');
 const app = express();
 const PORT = process.env.PORT || 4000;
@@ -39,7 +40,7 @@ app.get('/health', (req, res) => res.json({ status: 'ok' }));
 app.use('/auth', authRoutes);
 app.use('/members', membersRoutes);
 app.use('/membership-plans', membershipPlansRoutes);
-
+app.use('/classes', classesRoutes);
 
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 app.use('/uploads', express.static(UPLOAD_DIR, {
