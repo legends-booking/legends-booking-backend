@@ -26,7 +26,7 @@ function getTransport() {
   
 /**
  * 
- * @param {import('../model/db').AppUser} appUser 
+ * @param {import('../model/entity').AppUser} appUser 
  * @param {string} purpose 
  */
 const sendInvitationEmail = async (appUser, purpose) => {

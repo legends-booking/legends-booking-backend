@@ -53,7 +53,7 @@ export interface ClassType{
 
 export interface Class{
     id: number;
-    class_type_id: number;
+    class_type: number;
     status: 'active'|'cancelled'|'expired';
     start_time: Date;
     end_time: Date;
