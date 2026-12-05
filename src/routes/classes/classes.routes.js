@@ -5,7 +5,7 @@ const router = express.Router();
 
 const { requireAuth, requireRole } = require('../../middleware/auth');
 const { asyncHandler } = require('../../middleware/errorHandler');
-const { getClasses , createNewClassAndType, createNewClass, createNewClassType} = require('./classes.service');
+const { getClasses , createNewClassAndType, createNewClass, createNewClassType, getClassById} = require('./classes.service');
 
 const filterSchema = z.object({
     from: z.string().optional().transform(val => val ? new Date(val) : undefined),
@@ -108,6 +108,14 @@ router.get('/', requireAuth, asyncHandler(async (req, res) => {
     }));
     return res.status(200).json({
         classes
+    });
+}));
+
+router.get('/:id', requireAuth, asyncHandler(async (req, res) => {
+    const {id} = req.params;
+    const classRow = await getClassById(Number(id));
+    return res.status(200).json({
+        class: classRow
     });
 }));
 

@@ -81,9 +81,24 @@ const createNewClassAndType = async (classData, classType)=>{
 
 }
 
+/**
+ * 
+ * @param {number} id 
+ * @returns 
+ */
+const getClassById = async (id)=>{
+    const {rows} = await query(
+        'SELECT c.id, c.class_type, ct.name, ct.description, ct.image, c.class_date, c.start_time, c.end_time, c.capacity, ct.credit FROM class c '+
+        'JOIN class_type ct ON c.class_type = ct.id WHERE c.id = $1',
+        [id]
+    );
+    return rows[0];
+}
+
 module.exports = {
     getClasses,
     createNewClass,
     createNewClassAndType,
-    createNewClassType
+    createNewClassType,
+    getClassById
 }
