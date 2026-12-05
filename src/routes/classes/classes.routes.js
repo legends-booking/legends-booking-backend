@@ -40,7 +40,7 @@ const newOneOfClassSchema = z.object({
 });
 
 // new class - creates a class type and class
-router.post('/newclassAndType', 
+router.post('/newClassAndType', 
     requireAuth,
     requireRole('admin'),
     asyncHandler(async (req, res) => {

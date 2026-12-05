@@ -29,8 +29,6 @@ const getClasses = async (filters)=>{
     }
     const q = 'SELECT c.id, c.class_type, ct.name, c.class_date, c.start_time, c.end_time, c.capacity, ct.credit FROM class c '+
     'JOIN class_type ct ON c.class_type = ct.id WHERE '+whereClause.join(' AND ');
-
-    console.log(q);
     const {rows} = await query(q, parms);
     return rows;
 }
@@ -55,8 +53,8 @@ const createNewClass = async (classDataList)=>{
  * @param {import('../../model/payload').NewClassType} classType 
  * @returns 
  */
-const createNewClassType = async (classType)=>{
-    const {rows} = await query(
+const createNewClassType = async (classType, client = {query})=>{
+    const {rows} = await client.query(
         'INSERT INTO class_type (name, description, image, credit)'+
         ' VALUES ($1, $2, $3, $4) RETURNING *',
         [classType.name, classType.description, classType.image, classType.credit]
@@ -70,9 +68,8 @@ const createNewClassType = async (classType)=>{
  */
 const createNewClassAndType = async (classData, classType)=>{
     return await transaction(async (client) =>{
-        
-        const classTypeRow = await createNewClassType(classType);
-        const {rows: classRows} = await client.query(
+        const classTypeRow = await createNewClassType(classType,client);
+        const {rows: classRows} = await query(
             'INSERT INTO class (class_type, start_time, end_time, class_date, capacity)'+
             ' VALUES ($1, $2, $3, $4, $5) RETURNING *',
             [ classTypeRow.id, classData.start_time, classData.end_time, classData.class_date, classData.capacity]

@@ -28,7 +28,6 @@ const requireAuth = (req, res, next) => {
 const requireRole = (...allowedRoles) => {
   
   return (req, res, next) => {
-    console.log(req.userInfo);
     if (!req.userInfo || !allowedRoles.includes(req.userInfo.role)) {
       return res.status(403).json({ error: 'Forbidden: insufficient permissions' });
     }
