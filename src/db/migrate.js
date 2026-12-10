@@ -101,7 +101,7 @@ async function run() {
         console.log(`  ✓ ${file} applied`);
       } catch (err) {
         await client.query('ROLLBACK');
-        throw new Error(`Migration ${file} failed: ${err.message}`);
+        throw new Error(`Migration ${file} failed. }`, {cause: err});
       }
     }
 
@@ -114,5 +114,5 @@ async function run() {
 
 run().catch((err) => {
   console.error(err);
-  process.exit(1);
+  process.exitCode =1;
 });

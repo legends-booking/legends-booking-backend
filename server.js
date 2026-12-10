@@ -62,7 +62,7 @@ app.use(errorHandler);
     console.log("Connected to DB")
   }catch(err){
     console.log("Error in connecting to db: ",err.message)
-    process.exit(1)
+    throw err
   }
 })();
 app.listen(PORT, () => {

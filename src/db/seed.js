@@ -5,8 +5,7 @@
 import dotenv from 'dotenv';
 dotenv.config();
 import { hash } from '../middleware/auth.js';
-import bcrypt from 'bcrypt';
-import { pool } from './pool.js';
+import { pool,query } from './pool.js';
 
 
 async function run() {
@@ -15,25 +14,24 @@ async function run() {
   const password = process.env.ADMIN_PASSWORD || 'changeme123';
   const phone = process.env.ADMIN_PHONE || '9842000000';  
   const passwordHash = await hash(password);
+  
+    const { rows } = await query(
+      `INSERT INTO app_user (name, email, password_hash, role, mobile)
+      VALUES ($1, $2, $3, $4, $5)
+      ON CONFLICT (email) DO NOTHING
+      RETURNING id, name, email`, [name, email, passwordHash, 'admin', phone]
+    );
 
-  const { rows } = await pool.query(
-    `INSERT INTO app_user (name, email, password_hash, role, mobile)
-     VALUES ($1, $2, $3, $4, $5)
-     ON CONFLICT (email) DO NOTHING
-     RETURNING id, name, email`, [name, email, passwordHash, 'admin', phone]
-  );
-
-  if (rows[0]) {
-    console.log('Admin created:', rows[0]);
-    console.log(`Login with email="${email}" password="${password}"`);
-  } else {
-    console.log(`Admin with email ${email} already exists — skipped.`);
-  }
-
-  await pool.end();
+    if (rows[0]) {
+      console.log('Admin created:', rows[0]);
+      console.log(`Login with email="${email}" password="${password}"`);
+    } else {
+      console.log(`Admin with email ${email} already exists — skipped.`);
+    }
 }
+  
 
 run().catch((err) => {
   console.error(err);
-  process.exit(1);
-});
+  process.exitCode =1;
+}).finally(() => pool.end());

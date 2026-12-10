@@ -46,7 +46,7 @@ const sendInvitationEmail = async (appUser, purpose) => {
         [appUser.id, tokenHash, purpose, expiresAt]
       );
       stage = 2;
-      const { subject, text, html, link } = constructEmail(token, purpose);
+      const { subject, text, html } = constructEmail(token, purpose);
       await sendEmail(appUser.email, subject, text, html);
     }catch(error){
       console.error('Invite email failed' , {

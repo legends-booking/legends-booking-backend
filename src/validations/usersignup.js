@@ -24,7 +24,7 @@ const validateUserSignup = async (req, res, next) => {
  */
 async function isValidEmail(email) {
     const {rows} = await query('SELECT * FROM app_user WHERE email = $1', [email]);
-    return rows.length == 0;
+    return rows.length === 0;
 }
 
 /**

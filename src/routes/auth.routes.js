@@ -8,7 +8,6 @@ import { sendInvitationEmail } from '../password_reset/invitation_email.js';
 import { validateForPasswordReset } from '../validations/resetpassword.js';
 
 const router = express.Router();
-const SALT_ROUNDS = 12;
 const REFRESH_TOKEN_MAX_AGE = 30 * 24 * 60 * 60 * 1000;
 const COOL_DOWN_TIME = 60; // 60 seconds
 

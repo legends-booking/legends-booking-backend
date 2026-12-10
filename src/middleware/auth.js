@@ -17,7 +17,7 @@ const requireAuth = (req, res, next) => {
     const payload = verifyToken(token);
     req.userInfo = {id: payload.sub, role: payload.role}; // { sub, role }
     next();
-  } catch (err) {
+  } catch  {
     return res.status(401).json({ error: 'Invalid or expired token' });
   }
 }

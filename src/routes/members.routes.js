@@ -8,7 +8,6 @@ import { validateUserSignup } from '../validations/usersignup.js';
 import { sendInvitationEmail } from '../password_reset/invitation_email.js';
 
 const router = express.Router();
-const SALT_ROUNDS = 12;
 const appUserFilters ={
   "userRole": "role"
 }
@@ -58,12 +57,12 @@ router.post(
          RETURNING id, name, email, mobile, created_at`,
         [name, email, mobile, role, passwordHash]
       );
-      if (role == 'customer'){
+      if (role === 'customer'){
         const {rows:[credits]} = await clientConnection.query(
           `SELECT class_credits FROM membership_plan WHERE id = $1`,
           [parseInt(plan)]
         );
-        const {rows:[app_user_membership]} = await clientConnection.query(
+         await clientConnection.query(
           `INSERT INTO customer_membership (app_user, plan_id, start_date, 
           end_date, credits_remaining) VALUES ($1, $2, $3, $4, $5) RETURNING id`,
           [created.id, plan, startDate, endDate, credits.class_credits]
