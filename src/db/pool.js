@@ -1,5 +1,6 @@
-require('dotenv').config();
-const { Pool } = require('pg');
+import dotenv from 'dotenv';
+dotenv.config();
+import { Pool } from 'pg';
 
 // pg reads PGHOST/PGPORT/PGDATABASE/PGUSER/PGPASSWORD from env automatically,
 // but we pass them explicitly so the source of truth is visible here.
@@ -28,7 +29,6 @@ pool.on('error', (err) => {
 function query(text, params){
   return pool.query(text, params);
 }
-module.exports = {
-  pool,
-  query
-};
+
+
+export { pool, query };

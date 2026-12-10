@@ -1,15 +1,19 @@
-require('dotenv').config();
-const express = require('express');
-const cors = require('cors');
-const path = require('path');
-const fs = require('fs');
-const cookieParser = require('cookie-parser');
-const { query }= require('./src/db/pool')
-const { errorHandler } = require('./src/middleware/errorHandler');
-const authRoutes = require('./src/routes/auth.routes');
-const membersRoutes = require('./src/routes/members.routes');
-const membershipPlansRoutes = require('./src/routes/membershipPlans.routes');
-const classesRoutes = require('./src/routes/classes/classes.routes');
+import dotenv from 'dotenv';
+dotenv.config();
+import express from 'express';
+import cors from 'cors';
+import path from 'path';
+import fs from 'fs';
+import cookieParser from 'cookie-parser';
+import { query } from './src/db/pool.js';
+import { errorHandler } from './src/middleware/errorHandler.js';
+import authRoutes from './src/routes/auth.routes.js';
+import membersRoutes from './src/routes/members.routes.js';
+import membershipPlansRoutes from './src/routes/membershipPlans.routes.js';
+import classesRoutes from './src/routes/classes/classes.routes.js';
+import {fileURLToPath} from 'url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const UPLOAD_DIR = process.env.UPLOAD_DIR || path.join(__dirname, 'uploads');
 const app = express();
 const PORT = process.env.PORT || 4000;

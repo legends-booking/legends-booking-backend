@@ -1,8 +1,8 @@
-const {query} = require('../../db/pool');
-const {transaction} = require('../../middleware/transaction');
+import { query } from '../../db/pool.js';
+import { transaction } from '../../middleware/transaction.js';
 /**
  * 
- * @param {import('../../model/payload').ClassFilters} filters 
+ * @param {import('../../model/payload.d.ts').ClassFilters} filters 
  * @returns 
  */
 const getClasses = async (filters)=>{
@@ -35,8 +35,8 @@ const getClasses = async (filters)=>{
 
 /**
  * 
- * @param {import('../../model/payload').NewClass[]} classDataList 
- * @returns {Promise<import('../../model/entity').Class[]>}
+ * @param {import('../../model/payload.d.ts').NewClass[]} classDataList 
+ * @returns {Promise<import('../../model/entity.d.ts').Class[]>}
  */
 const createNewClass = async (classDataList)=>{
     const {rows} = await query(
@@ -50,7 +50,7 @@ const createNewClass = async (classDataList)=>{
 }
 /**
  * 
- * @param {import('../../model/payload').NewClassType} classType 
+ * @param {import('../../model/payload.d.ts').NewClassType} classType 
  * @returns 
  */
 const createNewClassType = async (classType, client = {query})=>{
@@ -63,8 +63,8 @@ const createNewClassType = async (classType, client = {query})=>{
 }
 /**
  * 
- * @param {import('../../model/payload').NewClass} classData
- * @param {import('../../model/payload').NewClassType} classType
+ * @param {import('../../model/payload.d.ts').NewClass} classData
+ * @param {import('../../model/payload.d.ts').NewClassType} classType
  */
 const createNewClassAndType = async (classData, classType)=>{
     return await transaction(async (client) =>{
@@ -95,7 +95,7 @@ const getClassById = async (id)=>{
     return rows[0];
 }
 
-module.exports = {
+export {
     getClasses,
     createNewClass,
     createNewClassAndType,

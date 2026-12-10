@@ -1,8 +1,13 @@
-const { generateRandomToken, hash } = require('../middleware/auth');
-const nodemailer = require('nodemailer');
-const {query} = require('../db/pool');
-const path = require('path');
-require('dotenv').config({ path: path.join(__dirname, '../../.env') });
+import { generateRandomToken, hash } from '../middleware/auth.js';
+import nodemailer from 'nodemailer';
+import { query } from '../db/pool.js';
+import path from 'path';
+import {fileURLToPath} from 'url';
+import dotenv from 'dotenv';
+
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: path.join(__dirname, '../../.env') });  
 
 /** @type {import('nodemailer').Transporter | null} */
 let transport = null;
@@ -26,7 +31,7 @@ function getTransport() {
   
 /**
  * 
- * @param {import('../model/entity').AppUser} appUser 
+ * @param {import('../model/entity.d.ts').AppUser} appUser 
  * @param {string} purpose 
  */
 const sendInvitationEmail = async (appUser, purpose) => {
@@ -134,4 +139,4 @@ const sendEmail = async (email, subject, text, html) => {
     return info;
 }
 
-module.exports = { sendInvitationEmail};
+export { sendInvitationEmail};

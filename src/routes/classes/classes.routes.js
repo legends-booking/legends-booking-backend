@@ -1,11 +1,11 @@
-const express = require('express');
-const { z } = require('zod');
+import express from 'express';
+import { z } from 'zod';
 const router = express.Router();
 
 
-const { requireAuth, requireRole } = require('../../middleware/auth');
-const { asyncHandler } = require('../../middleware/errorHandler');
-const { getClasses , createNewClassAndType, createNewClass, createNewClassType, getClassById} = require('./classes.service');
+import { requireAuth, requireRole } from '../../middleware/auth.js';
+import { asyncHandler } from '../../middleware/errorHandler.js';
+import { getClasses , createNewClassAndType, createNewClass, createNewClassType, getClassById} from './classes.service.js';
 
 const filterSchema = z.object({
     from: z.string().optional().transform(val => val ? new Date(val) : undefined),
@@ -45,8 +45,8 @@ router.post('/newClassAndType',
     requireRole('admin'),
     asyncHandler(async (req, res) => {
     const {name, description, image, credit, ...classData} = newOneOfClassSchema.parse(req.body);
-    const newClass = /** @type {import('../../model/payload').NewClass} */ (classData);
-    /** @type {import('../../model/payload').NewClassType} */
+    const newClass = /** @type {import('../../model/payload.d.ts').NewClass} */ (classData);
+    /** @type {import('../../model/payload.d.ts').NewClassType} */
     const newClassType = {
         name,
         description: description ?? null,
@@ -68,7 +68,7 @@ router.post('/newClassType',
     requireRole('admin'),
     asyncHandler(async (req, res) => {
     const {name, description, image, credit} = req.body;
-    const newClassType = /** @type {import('../../model/payload').NewClassType} */ ({
+    const newClassType = /** @type {import('../../model/payload.d.ts').NewClassType} */ ({
         name,
         description: description ?? null,
         image,
@@ -101,7 +101,7 @@ router.get('/', requireAuth, asyncHandler(async (req, res) => {
     const q = filterSchema.parse(req.query);
     const from = q.from ?? new Date();
     //potential validations for anybody other than admin using unwanted filters.
-    const classes = await getClasses(/** @type {import('../../model/payload').ClassFilters} */({
+    const classes = await getClasses(/** @type {import('../../model/payload.d.ts').ClassFilters} */({
         from_date: from,
         to_date: q.to,
         status: q.status
@@ -121,4 +121,4 @@ router.get('/:id', requireAuth, asyncHandler(async (req, res) => {
 
 
 
-module.exports = router;
+export default router;

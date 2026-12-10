@@ -3,11 +3,12 @@
  * Runs any .sql file in ./migrations that hasn't been applied yet, in filename order.
  * Not a replacement for a full tool like node-pg-migrate, but enough to get started.
  */
-require('dotenv').config();
-const fs = require('fs');
-const path = require('path');
-const { Client } = require('pg');
-const { pool } = require('./pool');
+import dotenv from 'dotenv';
+dotenv.config();
+import fs from 'fs';
+import path from 'path';
+import { Client } from 'pg';
+import { pool } from './pool.js';
 
 const MIGRATIONS_DIR = path.join(__dirname, 'migrations');
 

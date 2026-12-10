@@ -2,10 +2,11 @@
  * Creates a first admin account so you can log in and start managing the gym.
  * Usage: ADMIN_EMAIL=you@gym.com ADMIN_PASSWORD=changeme npm run seed
  */
-require('dotenv').config();
-const {hash} = require ('../middleware/auth');
-const bcrypt = require('bcrypt');
-const { pool } = require('./pool');
+import dotenv from 'dotenv';
+dotenv.config();
+import { hash } from '../middleware/auth.js';
+import bcrypt from 'bcrypt';
+import { pool } from './pool.js';
 
 
 async function run() {

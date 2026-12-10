@@ -1,5 +1,5 @@
-const crypto = require('crypto');
-const jwt = require('jsonwebtoken');
+import crypto from 'crypto';
+import jwt from 'jsonwebtoken';
 
 const SIGN_SECRET = process.env.JWT_SECRET;
 /**
@@ -70,5 +70,5 @@ const verifyToken = (token) =>  {
 
 const refreshToken =() =>{return crypto.randomBytes(32).toString('base64')}
 
-module.exports = { requireAuth, requireRole, signToken, 
+export { requireAuth, requireRole, signToken, 
   verifyToken, refreshToken, hash, generateRandomToken };

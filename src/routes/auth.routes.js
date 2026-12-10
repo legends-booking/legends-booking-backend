@@ -1,12 +1,11 @@
-const express = require('express');
-const bcrypt = require('bcrypt');
-const crypto = require('crypto');
-const { query } = require('../db/pool');
-const { signToken, refreshToken, hash } = require('../middleware/auth');
-const { asyncHandler } = require('../middleware/errorHandler');
-const { transaction } = require('../middleware/transaction');
-const { sendInvitationEmail } = require('../password_reset/invitation_email');
-const { validateForPasswordReset } = require('../validations/resetpassword');
+import express from 'express';
+import crypto from 'crypto';
+import { query } from '../db/pool.js';
+import { signToken, refreshToken, hash } from '../middleware/auth.js';
+import { asyncHandler } from '../middleware/errorHandler.js';
+import { transaction } from '../middleware/transaction.js';
+import { sendInvitationEmail } from '../password_reset/invitation_email.js';
+import { validateForPasswordReset } from '../validations/resetpassword.js';
 
 const router = express.Router();
 const SALT_ROUNDS = 12;
@@ -231,4 +230,4 @@ router.post('/reset-password', asyncHandler(validateForPasswordReset), asyncHand
 }));
 
 
-module.exports = router;
+export default router;
