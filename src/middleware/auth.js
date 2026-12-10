@@ -61,10 +61,14 @@ const signToken = (id, role) => {
 /**
  * 
  * @param {string} token 
- * @returns 
+ * @returns {import('jsonwebtoken').JwtPayload}
  */
 const verifyToken = (token) =>  {
-  return jwt.verify(token, SIGN_SECRET);
+  const payload = jwt.verify(token, SIGN_SECRET);
+  if (typeof payload === 'string') {
+    throw new Error('Invalid token');
+  }
+  return payload;
 }
 
 
