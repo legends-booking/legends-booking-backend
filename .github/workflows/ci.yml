@@ -1,4 +1,4 @@
-name: CI
+name: Lint & Typecheck
 on:
   pull_request:
   push:
