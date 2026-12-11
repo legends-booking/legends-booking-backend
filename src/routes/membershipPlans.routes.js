@@ -1,9 +1,9 @@
-const express = require('express');
-const { asyncHandler } = require('../middleware/errorHandler');
-const { requireAuth, requireRole } = require('../middleware/auth');
-const { query } = require('../db/pool');
-const multer = require('multer');
-const storage = require('../storage');
+import express from 'express';
+import { asyncHandler } from '../middleware/errorHandler.js';
+import { requireAuth, requireRole } from '../middleware/auth.js';
+import { query } from '../db/pool.js';
+import multer from 'multer';
+import storage from '../storage/index.js';
 
 
 const router = express.Router();
@@ -60,4 +60,4 @@ router.post('/', requireAuth, requireRole('admin'), uploadImage, asyncHandler(as
     }),
 );
 
-module.exports = router;
+export default router;

@@ -1,5 +1,5 @@
 const impl = process.env.STORAGE_IMPL === 'oracle'?
-    require('./oci') :
-    require('./local');
+    import('./oci.js') :
+    import('./local.js');
 
-module.exports = impl;
+export  default {impl};

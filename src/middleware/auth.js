@@ -1,5 +1,5 @@
-const crypto = require('crypto');
-const jwt = require('jsonwebtoken');
+import crypto from 'crypto';
+import jwt from 'jsonwebtoken';
 
 const SIGN_SECRET = process.env.JWT_SECRET;
 /**
@@ -17,7 +17,7 @@ const requireAuth = (req, res, next) => {
     const payload = verifyToken(token);
     req.userInfo = {id: payload.sub, role: payload.role}; // { sub, role }
     next();
-  } catch (err) {
+  } catch  {
     return res.status(401).json({ error: 'Invalid or expired token' });
   }
 }
@@ -61,14 +61,18 @@ const signToken = (id, role) => {
 /**
  * 
  * @param {string} token 
- * @returns 
+ * @returns {import('jsonwebtoken').JwtPayload}
  */
 const verifyToken = (token) =>  {
-  return jwt.verify(token, SIGN_SECRET);
+  const payload = jwt.verify(token, SIGN_SECRET);
+  if (typeof payload === 'string') {
+    throw new Error('Invalid token');
+  }
+  return payload;
 }
 
 
 const refreshToken =() =>{return crypto.randomBytes(32).toString('base64')}
 
-module.exports = { requireAuth, requireRole, signToken, 
+export { requireAuth, requireRole, signToken, 
   verifyToken, refreshToken, hash, generateRandomToken };

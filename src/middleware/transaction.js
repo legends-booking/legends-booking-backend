@@ -1,4 +1,4 @@
-const { pool } = require('../db/pool');
+import { pool } from '../db/pool.js';
 
 /**
  * @template T
@@ -21,4 +21,4 @@ async function transaction(fn) {
     }
 }
 
-module.exports = {transaction};
+export { transaction };
