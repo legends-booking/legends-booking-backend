@@ -1,6 +1,4 @@
-// Catches errors passed via next(err) and any thrown errors from async route handlers
-// (when wrapped with asyncHandler) and returns a consistent JSON shape.
-const { z } = require('zod');
+import { z } from 'zod';
 function errorHandler(err, req, res, next) { // eslint-disable-line no-unused-vars
   console.error(err);
 
@@ -30,4 +28,4 @@ function asyncHandler(fn) {
   return (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
 }
 
-module.exports = { errorHandler, asyncHandler };
+export { errorHandler, asyncHandler };

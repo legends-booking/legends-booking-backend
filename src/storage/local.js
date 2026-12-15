@@ -1,6 +1,8 @@
-const path = require('path');
-const fs = require('fs').promises;
+import path from 'path';
+import fs from 'fs/promises';
+import {fileURLToPath} from 'url';
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const UPLOAD_DIR = path.join(__dirname, '../../uploads');
 async function uploadFile(file){
     const filename = `${Date.now()}-${file.originalname}`;
@@ -10,6 +12,6 @@ async function uploadFile(file){
     return `/uploads/${filename}`;
 }
 
-module.exports = {
+export {
     uploadFile
 }

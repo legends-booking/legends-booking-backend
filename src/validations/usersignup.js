@@ -1,4 +1,4 @@
-const { query } = require('../db/pool');
+import { query } from '../db/pool.js';
 const validateUserSignup = async (req, res, next) => {
     const {name, email, mobile, startDate, endDate} = req.body;
     if (!name || !email || !mobile || !startDate || !endDate) {
@@ -24,7 +24,7 @@ const validateUserSignup = async (req, res, next) => {
  */
 async function isValidEmail(email) {
     const {rows} = await query('SELECT * FROM app_user WHERE email = $1', [email]);
-    return rows.length == 0;
+    return rows.length === 0;
 }
 
 /**
@@ -38,4 +38,4 @@ async function isValidPhone(phone) {
     return rows.length === 0;
 }
 
-module.exports = {validateUserSignup};
+export {validateUserSignup, isValidEmail, isValidPhone};

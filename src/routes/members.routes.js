@@ -1,15 +1,13 @@
-const express = require('express');
-const bcrypt = require('bcrypt');
-const crypto = require('crypto');
-const { query } = require('../db/pool');
-const { requireAuth, requireRole } = require('../middleware/auth');
-const { asyncHandler } = require('../middleware/errorHandler');
-const {transaction} = require('../middleware/transaction');
-const {validateUserSignup} = require('../validations/usersignup');
-const {sendInvitationEmail} = require('../password_reset/invitation_email');
+import express from 'express';
+import crypto from 'crypto';
+import { query } from '../db/pool.js';
+import { requireAuth, requireRole, hash } from '../middleware/auth.js';
+import { asyncHandler } from '../middleware/errorHandler.js';
+import { transaction } from '../middleware/transaction.js';
+import { validateUserSignup } from '../validations/usersignup.js';
+import { sendInvitationEmail } from '../password_reset/invitation_email.js';
 
 const router = express.Router();
-const SALT_ROUNDS = 12;
 const appUserFilters ={
   "userRole": "role"
 }
@@ -51,7 +49,7 @@ router.post(
   asyncHandler(validateUserSignup),
   asyncHandler(async (req, res) => {
     const { name, email, mobile , role,plan, startDate, endDate} = req.body;
-    const passwordHash = await bcrypt.hash(crypto.randomBytes(32).toString('hex'), SALT_ROUNDS);
+    const passwordHash =  hash(crypto.randomBytes(32).toString('hex'));
     const user_created = await transaction(async (clientConnection) => {
       const { rows: [created] } = await clientConnection.query(
         `INSERT INTO app_user (name, email, mobile, role, password_hash)
@@ -59,12 +57,12 @@ router.post(
          RETURNING id, name, email, mobile, created_at`,
         [name, email, mobile, role, passwordHash]
       );
-      if (role == 'customer'){
+      if (role === 'customer'){
         const {rows:[credits]} = await clientConnection.query(
           `SELECT class_credits FROM membership_plan WHERE id = $1`,
           [parseInt(plan)]
         );
-        const {rows:[app_user_membership]} = await clientConnection.query(
+         await clientConnection.query(
           `INSERT INTO customer_membership (app_user, plan_id, start_date, 
           end_date, credits_remaining) VALUES ($1, $2, $3, $4, $5) RETURNING id`,
           [created.id, plan, startDate, endDate, credits.class_credits]
@@ -83,4 +81,4 @@ router.post(
   })
 );
 
-module.exports = router;
+export default router;

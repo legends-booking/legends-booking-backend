@@ -1,5 +1,5 @@
-const { hash } = require("../middleware/auth");
-const { query } = require("../db/pool");
+import { hash } from "../middleware/auth.js";
+import { query } from "../db/pool.js";
 
 const validateForPasswordReset = async(req, res , next) => {
     const {token, password, purpose} = req.body;
@@ -28,4 +28,4 @@ const validateForPasswordReset = async(req, res , next) => {
     next();
 }
 
-module.exports = {validateForPasswordReset};
+export {validateForPasswordReset};
